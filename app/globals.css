@@ -1,0 +1,29 @@
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#04040b;color:#e9e9ff;font-family:ui-rounded,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+body::before{content:"";position:fixed;inset:-40% -20% 0;background:linear-gradient(#00f0ff30 1px,transparent 1px) 0 0/52px 52px,linear-gradient(90deg,#ff2bd630 1px,transparent 1px) 0 0/52px 52px;transform:perspective(520px) rotateX(62deg);animation:grid 7s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 50% 55%,#000,transparent 65%);mask-image:radial-gradient(ellipse at 50% 55%,#000,transparent 65%)}
+@keyframes grid{to{background-position:0 52px,0 0}}
+.card{position:relative;z-index:1;width:min(92vw,410px);padding:34px 30px 26px;border-radius:20px;box-shadow:0 0 70px #00f0ff22,0 0 120px #ff2bd622}
+.card::before{content:"";position:absolute;inset:-2px;border-radius:22px;z-index:-2;background:conic-gradient(from var(--a),#00f0ff,#ff2bd6,#7cff6b,#00f0ff);animation:spin 5s linear infinite}
+.card::after{content:"";position:absolute;inset:0;border-radius:20px;z-index:-1;background:#080814}
+@keyframes spin{to{--a:360deg}}
+h1{margin:0 0 6px;font-size:28px;color:#00f0ff;text-shadow:0 0 14px #00f0ffaa,0 0 34px #00f0ff55}
+.sub{margin:0 0 8px;color:#9a9acb;font-size:14px;word-break:break-all}
+form{margin-top:18px}
+input{width:100%;margin:6px 0;padding:13px 14px;border:1px solid #2b2b55;border-radius:10px;background:#05050f;color:inherit;font-size:15px;outline:0;transition:border-color .2s,box-shadow .2s}
+input::placeholder{color:#6d6d9c}
+input:focus{border-color:#00f0ff;box-shadow:0 0 0 3px #00f0ff30,0 0 20px #00f0ff55}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #00f0ff;outline-offset:3px}
+.main{width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;font-weight:700;font-size:15px;color:#04040b;background:linear-gradient(90deg,#00f0ff,#ff2bd6);box-shadow:0 0 22px #ff2bd677;transition:transform .15s,box-shadow .15s}
+.main:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 34px #00f0ffaa}
+.main:disabled{opacity:.6;cursor:wait}
+.ghost{width:100%;padding:12px;border:1px solid #3a3a70;border-radius:10px;background:transparent;color:#e9e9ff;transition:border-color .2s,box-shadow .2s}
+.ghost:hover{border-color:#ff2bd6;box-shadow:0 0 18px #ff2bd666}
+.or{margin:16px 0 12px;text-align:center;color:#6d6d9c;font-size:13px}
+.links{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.link{padding:0;border:0;background:none;color:#00f0ff;font-size:13px}
+.link:hover{text-shadow:0 0 10px #00f0ff}
+.msg{margin:14px 0 0;font-size:14px}
+.ok{color:#7cff6b}.err{color:#ff5c93}
+@media (prefers-reduced-motion:reduce){body::before,.card::before{animation:none}}

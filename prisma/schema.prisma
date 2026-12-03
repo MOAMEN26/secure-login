@@ -1,0 +1,20 @@
+generator client { provider = "prisma-client-js" }
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+model User {
+  id        String       @id @default(cuid())
+  email     String       @unique
+  name      String?
+  password  String?
+  createdAt DateTime     @default(now())
+  tokens    ResetToken[]
+}
+model ResetToken {
+  id      String   @id @default(cuid())
+  hash    String   @unique
+  expires DateTime
+  userId  String
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
